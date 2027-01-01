@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тысяча в кубики</title>
 <meta name="claude:search" content="Игра в кости «Тысяча» на двоих на одном устройстве. Игроки по очереди бросают пять кубиков, копят очки и первым стараются набрать 1000. Зелёный игровой стол.">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
 <style>
 :root{--felt:#17594a;--dark:#0f3d33;--ivory:#f6f1df;--brass:#f0b93a;--red:#b8322a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box}
@@ -58,12 +58,43 @@ details{background:var(--dark);border-radius:12px;padding:10px 14px;margin-top:1
 .btns button{padding:10px 6px;margin:0;font-size:15px}
 details{padding:6px 12px;margin-top:6px;font-size:15px}
 #new{padding:8px;font-size:14px}
+#net input{width:100%;padding:10px;border-radius:10px;border:0;font:16px Rubik,sans-serif;background:var(--ivory);color:var(--dark)}
+#net button{padding:10px;font-size:15px}
+
+body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27130%27%20viewBox%3D%270%200%20360%20130%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2040Q45%2018%2090%2040T180%2040T270%2040T360%2040V130H0Z%27%20fill%3D%27%23e8a317%27/%3E%3Cpath%20d%3D%27M0%2040Q45%2018%2090%2040T180%2040T270%2040T360%2040%27%20fill%3D%27none%27%20stroke%3D%27%23fff6da%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%2080Q45%2064%2090%2080T180%2080T270%2080T360%2080V130H0Z%27%20fill%3D%27%23c97f0c%27/%3E%3Cg%20fill%3D%27%23fff1c2%27%20opacity%3D%27.75%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2762%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%27105%27%20r%3D%276%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2770%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27214%27%20cy%3D%27112%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%27268%27%20cy%3D%2766%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%27100%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/360px 150px;z-index:-1;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position-x:360px}}
+.table{position:relative;margin:8px 0 4px;border:5px solid #6b3f1d;border-radius:14px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2760%27%20height%3D%2732%27%3E%3Crect%20width%3D%2760%27%20height%3D%2732%27%20fill%3D%27%235b2f25%27/%3E%3Cpath%20d%3D%27M0%200H60M0%2016H60M30%200V16M0%2016V32M60%2016V32%27%20stroke%3D%27%232e1712%27%20stroke-width%3D%273%27%20fill%3D%27none%27/%3E%3C/svg%3E")}
+.table::after{content:'';position:absolute;left:0;right:0;bottom:0;height:110px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27130%27%20viewBox%3D%270%200%20360%20130%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2040Q45%2018%2090%2040T180%2040T270%2040T360%2040V130H0Z%27%20fill%3D%27%23e8a317%27/%3E%3Cpath%20d%3D%27M0%2040Q45%2018%2090%2040T180%2040T270%2040T360%2040%27%20fill%3D%27none%27%20stroke%3D%27%23fff6da%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%2080Q45%2064%2090%2080T180%2080T270%2080T360%2080V130H0Z%27%20fill%3D%27%23c97f0c%27/%3E%3Cg%20fill%3D%27%23fff1c2%27%20opacity%3D%27.75%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2762%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%27105%27%20r%3D%276%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2770%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27214%27%20cy%3D%27112%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%27268%27%20cy%3D%2766%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%27100%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/360px 110px;animation:flow 9s linear infinite}
+.table .dice{margin:0;border:0;border-radius:0;background:none;z-index:1}
+.tags span{position:absolute;font:15px 'Rubik Spray Paint',Rubik,cursive;white-space:nowrap;text-shadow:1px 2px 0 #000a;opacity:.9}
+@media(prefers-reduced-motion:reduce){body::after,.table::after{animation:none}}
+.nm{display:flex;align-items:center;gap:4px;min-width:0;font-size:22px;text-align:left}
+#avs button{width:calc(50% - 5px);height:auto;padding:8px;background:var(--felt);color:var(--ivory);font-size:14px}
+#avs i{display:block;font-size:34px;font-style:normal}
+#avs .cur{border-color:#5dff7a}
+#top div{display:flex;justify-content:space-between;padding:4px 0}
+.tag{font:11px 'Rubik Spray Paint',Rubik;font-style:normal;white-space:nowrap;color:#ffd23f;border:1px solid;border-radius:5px;padding:1px 3px}
+#avs i{font-family:'Rubik Spray Paint',Rubik}
 </style>
 </head>
 <body>
 <main>
+<details id="net"><summary>Играть онлайн</summary>
+<p id="netmsg">Подключение…</p>
+<div id="reg" hidden><input id="nick" maxlength="12" placeholder="Придумайте ник" aria-label="Ваш ник"><button id="take">Занять ник</button></div>
+<div id="lobby" hidden>
+<p>Ваш ник: <b id="me"></b></p>
+<div id="invites"></div>
+<input id="fnick" maxlength="12" placeholder="Ник друга" aria-label="Ник друга"><button id="add">Добавить в друзья</button>
+<div id="friends"></div>
+</div>
+<button id="leave" hidden>Выйти из онлайн-игры</button>
+</details>
+<details id="avbox"><summary>Аватарки и монеты</summary>
+<p id="coins">Займите ник в «Играть онлайн», чтобы копить монеты.</p><p>Победа по сети: +100, поражение: +20.</p><div class="sw" id="avs"></div></details>
+<details id="topbox"><summary>Таблица лидеров</summary><div id="top">Займите ник, чтобы увидеть таблицу.</div></details>
 <div class="players" id="players"></div>
-<div class="dice" id="dice"></div>
+<div class="table"><div class="tags" aria-hidden="true"><span style="left:4%;top:8px;transform:rotate(-8deg);color:#5ee7ff;font-size:19px">Боржооомиии</span><span style="left:66%;top:12px;transform:rotate(7deg);color:#ff5cc8;font-size:16px">Миша лох</span><span style="left:37%;top:56px;transform:rotate(-4deg);color:#b6ff4d;font-size:15px">Я не алкаш</span><span style="left:5%;top:108px;transform:rotate(6deg);color:#ffd23f;font-size:17px">Хочу пивка</span><span style="left:55%;top:100px;transform:rotate(-7deg);color:#ff8a3d;font-size:14px">Либа вива диба</span><span style="left:22%;top:145px;transform:rotate(3deg);color:#ffffff;font-size:13px">либо вила вилаваджа</span></div><div class="dice" id="dice"></div></div>
 <div id="turn"></div>
 <div id="msg" aria-live="polite"></div>
 <div class="btns"><button id="roll"></button><button id="bank">Записать очки</button></div>
@@ -97,7 +128,9 @@ let g;
 const start=(a='Игрок 1',b='Игрок 2')=>({p:[fresh(a),fresh(b)],c:0,turn:0,left:5,d:[1,2,3,4,5],u:[],rolled:false,win:null,msg:'Бросайте кубики.'});
 try{g=JSON.parse(localStorage.getItem('t1000'))}catch(e){}
 if(!g||!g.p)g=start();
-const save=()=>{try{localStorage.setItem('t1000',JSON.stringify(g))}catch(e){}};
+let room=null,me=0,push=()=>{},avs=['',''];
+const AV={dice:['🎲','Кубик',0],smile:['🙂','Улыбака',0],clown:['🤡','Клоун',150],crazy:['🤪','Чудик',150],beer:['🍺','Пивко',200],frog:['🐸','Жабыч',250],cool:['😎','Чёткий',300],beers:['🍻','Два пивка',350],poop:['💩','Какаха',500],mc:['🎤😎','МС Пивас',600],rap:['🧢🔥','Рэпер Кепарик',800],gold:['🤑','Бабломёт',1000],king:['👑','Король тысячи',2000],guf:['ГУФ','Надпись «ГУФ»',700],basta:['БАСТА','Надпись «БАСТА»',700],klass:['1 КЛАСС','Надпись «1 КЛАСС»',900]};
+const save=()=>{if(room)return;try{localStorage.setItem('t1000',JSON.stringify(g))}catch(e){}};
 try{if(!localStorage.getItem('t1000fix2')){
  localStorage.setItem('t1000fix2','1');
  if(localStorage.getItem('t1000')&&g.p[0].s){
@@ -149,7 +182,7 @@ function finish(){
  const p=g.p[g.c];
  if(!g.rolled||g.win!==null||p.s<900||blocked())return;
  p.s=1000;g.win=g.c;g.turn=0;g.rolled=false;g.msg=p.n+' побеждает!';
- draw();splat('🖕');setTimeout(()=>splat('🖕'),1200);
+ draw();push();splat('🖕');setTimeout(()=>splat('🖕'),1200);
 }
 function splat(c='💩'){
  const box=document.createElement('div');
@@ -178,7 +211,7 @@ function bolt(){
  next(t);
 }
 $('roll').onclick=()=>{
- if(g.win!==null)return;
+ if(g.win!==null||room&&g.c!==me)return;
  g.th=Array.from({length:5},(_,i)=>!g.rolled||g.d.length<5||!!g.u[i]);
  g.d=g.th.map((t,i)=>t?1+Math.floor(Math.random()*6):g.d[i]);
  place(g.th);
@@ -192,17 +225,21 @@ $('roll').onclick=()=>{
   g.left=r.u.filter(x=>x).length;
   g.msg=`+${r.pts}. `+(!g.must&&g.p[g.c].s>=900&&g.p[g.c].s+g.turn>=1000?'Победный ход!':blocked()||(g.stop?'Вариантов нет, записывайте.':'Рискнуть или записать?'));
  }
- draw();
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return finish();
+ g.n=(g.n||0)+1;if(poop)g.poopN=g.n;
+ draw();push();
+ animate(()=>{if(poop){poop=false;splat()}finish()});
+};
+function animate(after){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return after();
  const el=$('dice');el.classList.add('roll');
  const hide=v=>document.querySelectorAll('#turn,#msg,#players em').forEach(x=>x.style.visibility=v);
  hide('hidden');$('roll').disabled=$('bank').disabled=true;
  const fly=[...el.children].filter((_,i)=>g.th[i]);
  const spin=setInterval(()=>fly.forEach(d=>{const v=1+Math.floor(Math.random()*6);[...d.children].forEach((x,j)=>x.className=pips[v].includes(j)?'f':'')}),80);
- setTimeout(()=>{clearInterval(spin);el.classList.remove('roll');hide('');draw();navigator.vibrate?.(30);if(poop){poop=false;splat()}finish()},820);
-};
+ setTimeout(()=>{clearInterval(spin);el.classList.remove('roll');hide('');draw();navigator.vibrate?.(30);after()},820);
+}
 $('bank').onclick=()=>{
- if(!g.rolled||blocked())return;
+ if(!g.rolled||blocked()||room&&g.c!==me)return;
  const p=g.p[g.c];let t=`${p.n}: +${g.turn}.`;
  if(p.s>=900){p.s=1000;g.win=g.c;g.msg=p.n+' побеждает!';g.rolled=false;splat('🖕');setTimeout(()=>splat('🖕'),1200)}
  else{
@@ -218,18 +255,18 @@ $('bank').onclick=()=>{
   if(steal)t+=' Обгон: украдено 50.';
   next(t);
  }
- draw();
+ draw();push();
 };
 let sure=false;
 $('new').onclick=()=>{
  if(!sure){sure=true;$('new').textContent='Нажмите ещё раз, чтобы сбросить счёт';$('new').className='sure';return}
  sure=false;$('new').textContent='Новая игра';$('new').className='';
- g=start(g.p[0].n,g.p[1].n);draw();
+ const n=g.n||0;g=start(g.p[0].n,g.p[1].n);g.n=n;g.gid=Date.now();draw();push();
 };
 const pips={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function draw(){
- $('players').innerHTML='<div class="row head"><span>Игрок</span><span>Очки</span><span>Болты</span><span>Бочка</span></div>'+g.p.map((p,i)=>`<div class="row p ${i===g.c?'on':''}"><input aria-label="Имя игрока ${i+1}" maxlength="12"><b>${p.s}${i===g.c&&g.turn?`<em>+${g.turn}</em>`:''}</b><span>${p.b}/3</span><span>${on(p)?'до '+(B.find(b=>p.s>=b&&p.s<b+100)+100):'–'}</span></div>`).join('');
- document.querySelectorAll('.p input').forEach((el,i)=>{el.value=g.p[i].n;el.oninput=()=>{g.p[i].n=el.value;save()}});
+ $('players').innerHTML='<div class="row head"><span>Игрок</span><span>Очки</span><span>Болты</span><span>Бочка</span></div>'+g.p.map((p,i)=>`<div class="row p ${i===g.c?'on':''}"><span class="nm">${room&&AV[avs[i]]?AV[avs[i]][0].length>2&&/[А-Я]/.test(AV[avs[i]][0])?'<i class="tag">'+AV[avs[i]][0]+'</i>':AV[avs[i]][0]:''}<input aria-label="Имя игрока ${i+1}" maxlength="12"></span><b>${p.s}${i===g.c&&g.turn?`<em>+${g.turn}</em>`:''}</b><span>${p.b}/3</span><span>${on(p)?'до '+(B.find(b=>p.s>=b&&p.s<b+100)+100):'–'}</span></div>`).join('');
+ document.querySelectorAll('.p input').forEach((el,i)=>{el.value=g.p[i].n;el.readOnly=!!room;el.oninput=()=>{g.p[i].n=el.value;save()}});
  if(!g.pos)place([]);
  $('dice').innerHTML=g.d.map((v,i)=>`<div class="d ${g.th?.[i]?'th':''} ${g.rolled?(g.u[i]?'used':g.d.filter(x=>x===v).length===2?'pair':'no'):''}" style="left:${g.pos[i].x}%;top:${g.pos[i].y}px;--r:${g.pos[i].r}deg" role="img" aria-label="${v}">${[...Array(9)].map((_,j)=>`<i class="${pips[v].includes(j)?'f':''}"></i>`).join('')}</div>`).join('');
  $('turn').innerHTML=`За ход: ${g.turn}<small>${outcome()}</small>`;
@@ -238,6 +275,7 @@ function draw(){
  $('roll').textContent=g.rolled?`Бросить кубики (${g.left})`:'Бросить кубики';
  $('roll').disabled=g.win!==null||!!(g.rolled&&g.stop&&!blocked());
  $('bank').disabled=!g.rolled||!!blocked()||g.p[g.c].s>=900;
+ if(room&&g.c!==me){$('roll').disabled=$('bank').disabled=true;$('roll').textContent='Ходит соперник'}
  save();
 }
 const RAIN='linear-gradient(135deg,#ff3b30,#ff9500,#ffe600,#34c759,#32d2ff,#2f6bff,#af52de)';
@@ -275,6 +313,147 @@ function keep(){try{localStorage.setItem('t1000shop',JSON.stringify(shop))}catch
 $('noads').onclick=()=>{shop.noads=true;keep()};
 drawShop();
 draw();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(()=>{
+const say=t=>$('netmsg').textContent=t;
+if(!window.firebase){say('Нет интернета. Онлайн недоступен, перезапустите игру с интернетом.');return}
+firebase.initializeApp({apiKey:'AIzaSyBkeFais34rdVW19xSo221dMYL9Rw1_6Uo',authDomain:'tysiachaa.firebaseapp.com',projectId:'tysiachaa',appId:'1:185076564135:web:f7e70c31e9277ee23f1b82',databaseURL:'https://tysiachaa-default-rtdb.europe-west1.firebasedatabase.app'});
+const db=firebase.database(),ref=p=>db.ref(p);
+let uid,nick,ref0=null,friends={},prof={coins:0,wins:0,own:{},av:'dice',last:0};
+const board=()=>ref('board/'+uid).set({nick,wins:prof.wins,av:prof.av});
+const store=()=>Promise.all([ref('users/'+uid+'/prof').set(prof),board()]).catch(fail);
+const sendAv=()=>{if(room)ref0.child(me?'ab':'aa').set(prof.av).catch(fail)};
+function drawAv(){
+ $('coins').textContent='Монеты: '+prof.coins+' 🪙 · Побед: '+prof.wins;
+ $('avs').textContent='';
+ for(const [id,[icon,name,price]] of Object.entries(AV)){
+  const own=!price||prof.own[id],b=button('',()=>{
+   if(!own){if(prof.coins<price)return say('Не хватает монет.'),alertCoins(price);prof.coins-=price;prof.own[id]=true}
+   prof.av=id;store();sendAv();drawAv();
+  });
+  const i=document.createElement('i');i.textContent=icon;
+  b.append(i,name+(own?(prof.av===id?' ✓':''):' · '+price+' 🪙'));
+  if(prof.av===id)b.className='cur';
+  $('avs').append(b);
+ }
+}
+const alertCoins=price=>$('coins').textContent='Не хватает монет: нужно '+price+', есть '+prof.coins;
+function reward(x){
+ if(!nick||!x.gid||prof.last===x.gid)return;
+ prof.last=x.gid;
+ const won=x.win===me;prof.coins+=won?100:20;if(won)prof.wins++;
+ store().then(showTop);drawAv();
+}
+async function showTop(){
+ try{
+  const all=Object.values((await ref('board').get()).val()||{}).sort((a,b)=>num(b.wins)-num(a.wins)).slice(0,20);
+  $('top').textContent='';
+  all.forEach((r,i)=>{const d=document.createElement('div'),a=document.createElement('span'),w=document.createElement('b');
+   a.textContent=(['🥇','🥈','🥉'][i]||i+1+'.')+' '+(AV[r.av]?AV[r.av][0]:'')+' '+String(r.nick).slice(0,12);w.textContent='побед: '+num(r.wins);d.append(a,w);$('top').append(d)});
+ }catch(e){fail(e)}
+}
+$('topbox').ontoggle=()=>{if(nick&&$('topbox').open)showTop()};
+const fail=e=>say('Ошибка: '+(e.code||e.message));
+const key=v=>v.trim().toLowerCase();
+const button=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b};
+const num=v=>Number(v)||0;
+// всё, что пришло по сети, приводим к ожидаемым типам
+function clean(x){
+ const die=v=>Math.min(6,Math.max(1,num(v)|0)),arr=(a,f)=>(Array.isArray(a)?a:[]).slice(0,5).map(f);
+ const y={p:[0,1].map(i=>({n:String(x.p[i].n).slice(0,12),s:num(x.p[i].s),b:num(x.p[i].b),t:0})),c:x.c?1:0,turn:num(x.turn),left:num(x.left),d:arr(x.d,die),u:arr(x.u,Boolean),th:arr(x.th,Boolean),rolled:!!x.rolled,must:!!x.must,stop:!!x.stop,win:x.win===null?null:x.win?1:0,msg:String(x.msg),log:(x.log||[]).slice(0,40).map(String),gid:num(x.gid),n:num(x.n),poopN:num(x.poopN)};
+ if(x.pos)y.pos=arr(x.pos,q=>({c:num(q.c),x:num(q.x),y:num(q.y),r:num(q.r)}));
+ return y;
+}
+push=()=>{if(room)ref0.child('s').set(JSON.stringify(g)).catch(fail)};
+function enter(id){
+ leave(true);
+ room=id;ref0=ref('rooms/'+id);
+ try{localStorage.setItem('t1000room',id)}catch(e){}
+ $('leave').hidden=false;
+ let first=true;
+ ref0.on('value',snap=>{
+  const v=snap.val();
+  if(!v){leave();return}
+  me=v.a===uid?0:1;
+  const av=[String(v.aa||''),String(v.ab||'')],newAv=av.join()!==avs.join();avs=av;
+  if(av[me]!==prof.av)sendAv();
+  const x=clean(JSON.parse(v.s));
+  const rolled=!first&&x.n>g.n,won=!first&&g.win===null&&x.win!==null,mine=!first&&JSON.stringify(x)===JSON.stringify(clean(g));
+  if(first){$('net').open=false}
+  first=false;
+  if(x.win!==null)reward(x);
+  if(mine){if(newAv)draw();return}
+  g=x;draw();say('Онлайн-игра: '+g.p[0].n+' и '+g.p[1].n);
+  const fx=()=>{if(rolled&&g.poopN===g.n)splat();if(won){splat('🖕');setTimeout(()=>splat('🖕'),1200)}};
+  rolled?animate(()=>{draw();fx()}):fx();
+ },e=>{fail(e);leave()});
+}
+function leave(silent){
+ if(!room)return;
+ ref0.off();room=null;$('leave').hidden=true;
+ try{localStorage.removeItem('t1000room')}catch(e){}
+ g=null;try{g=JSON.parse(localStorage.getItem('t1000'))}catch(e){}
+ if(!g||!g.p)g=start();
+ draw();if(!silent)say('Вы вышли из онлайн-игры.');
+}
+$('leave').onclick=()=>leave();
+async function invite(fid,fn){
+ try{
+  const r=ref('rooms').push(),s=start(nick,fn);s.n=0;s.gid=Date.now();s.msg='Игра началась. Ходит '+nick+'.';
+  await r.set({a:uid,b:fid,s:JSON.stringify(s)});
+  await ref('invites/'+fid+'/'+uid).set({room:r.key,nick});
+  enter(r.key);say('Приглашение отправлено: '+fn);
+ }catch(e){fail(e)}
+}
+async function lobby(){
+ try{const v=(await ref('users/'+uid+'/prof').get()).val();if(v)prof={...prof,...v,own:v.own||{}};await board()}catch(e){fail(e)}
+ drawAv();showTop();
+ $('reg').hidden=true;$('lobby').hidden=false;$('me').textContent=nick;say('Вы в сети.');
+ ref('users/'+uid+'/friends').on('value',s=>{
+  friends=s.val()||{};$('friends').textContent='';
+  for(const [id,n] of Object.entries(friends))$('friends').append(button('Позвать играть: '+n,()=>invite(id,n)));
+ },fail);
+ ref('invites/'+uid).on('value',s=>{
+  $('invites').textContent='';
+  for(const [from,v] of Object.entries(s.val()||{})){
+   $('net').open=true;
+   $('invites').append(button('Принять приглашение от '+v.nick,()=>{ref('invites/'+uid+'/'+from).remove();enter(v.room)}));
+  }
+ },fail);
+ let last=null;try{last=localStorage.getItem('t1000room')}catch(e){}
+ if(last)enter(last);
+}
+$('take').onclick=async()=>{
+ const n=key($('nick').value);
+ if(!/^[a-zа-яё0-9_]{3,12}$/.test(n))return say('Ник: 3–12 букв, цифр или _');
+ try{
+  const owner=(await ref('nicks/'+n).get()).val();
+  if(owner&&owner!==uid)return say('Этот ник занят.');
+  if(!owner)await ref('nicks/'+n).set(uid);
+  await ref('users/'+uid+'/nick').set(n);nick=n;lobby();
+ }catch(e){fail(e)}
+};
+$('add').onclick=async()=>{
+ const n=key($('fnick').value);
+ if(!/^[a-zа-яё0-9_]{3,12}$/.test(n)||n===nick)return say('Введите ник друга.');
+ try{
+  const id=(await ref('nicks/'+n).get()).val();
+  if(!id)return say('Такого ника нет. Друг должен сначала занять его.');
+  await ref('users/'+uid+'/friends/'+id).set(n);$('fnick').value='';say('Друг добавлен.');
+ }catch(e){fail(e)}
+};
+firebase.auth().onAuthStateChanged(async u=>{
+ if(!u)return;
+ uid=u.uid;
+ try{nick=(await ref('users/'+uid+'/nick').get()).val()}catch(e){return fail(e)}
+ if(nick)lobby();else{$('reg').hidden=false;say('Займите ник, чтобы играть по сети.')}
+});
+firebase.auth().signInAnonymously().catch(fail);
+})();
 </script>
 </body>
 </html>
