@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тысяча в кубики</title>
+<meta name="claude:search" content="Игра в кости «Тысяча» на двоих на одном устройстве. Игроки по очереди бросают пять кубиков, копят очки и первым стараются набрать 1000. Зелёный игровой стол.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--felt:#17594a;--dark:#0f3d33;--ivory:#f6f1df;--brass:#f0b93a;--red:#b8322a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--felt);color:var(--ivory);font:16px/1.4 Rubik,system-ui,sans-serif;min-height:100vh}
+main{max-width:440px;margin:auto;padding:14px}
+.players{border:6px solid #6b3f1d;border-radius:12px;overflow:hidden;background:var(--dark)}
+.row{display:grid;grid-template-columns:1fr 104px 46px 66px;gap:4px;align-items:center;padding:8px;text-align:center;border-top:1px solid #ffffff22}
+.head{background:#000;font-weight:600;font-size:14px;border:0}
+.head span:first-child{text-align:left}
+.p.on{background:#ffffff14}
+.p input{width:100%;min-width:0;background:none;border:0;color:inherit;font:600 17px Rubik,sans-serif}
+.p.on input{color:#ff6b5e}
+.p b{font-size:24px;font-weight:800;white-space:nowrap}
+.p em{font-style:normal;font-size:15px;color:var(--brass);margin-left:4px}
+#turn small{display:block;font-size:17px;font-weight:600;color:var(--ivory)}
+.dice{display:flex;justify-content:center;gap:8px;margin:28px 0 12px}
+.d{width:18%;max-width:68px;aspect-ratio:1;background:var(--die,var(--ivory));border-radius:22%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;box-shadow:0 5px 0 #0006}
+.d i{width:75%;aspect-ratio:1;border-radius:50%;place-self:center}
+.d i.f{background:var(--pip,var(--dark));box-shadow:0 0 0 2px var(--ring,transparent)}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
+.sw button{width:40px;height:40px;margin:0;padding:0;border:2px solid #fff8;border-radius:10px}
+.sw input{width:56px;height:40px;padding:0;border:0;background:none}
+.sw .wide{width:auto;padding:0 14px;font-size:15px}
+.d.used{outline:4px solid var(--brass)}
+.d.no{opacity:.45}
+.roll .d.th{animation:r .8s ease-in both;outline:0;opacity:1}
+.roll .d.th:nth-child(even){animation-name:r2}
+@keyframes r{0%{transform:translate(40px,-140px) rotate(-540deg) scale(1.4)}55%{transform:translateY(0) rotate(20deg)}72%{transform:translateY(-26px) rotate(-12deg)}86%{transform:translateY(0) rotate(5deg)}93%{transform:translateY(-6px)}100%{transform:rotate(var(--r))}}
+@keyframes r2{0%{transform:translate(-40px,-180px) rotate(620deg) scale(1.5)}62%{transform:translateY(0) rotate(-22deg)}78%{transform:translateY(-20px) rotate(10deg)}90%{transform:translateY(0) rotate(-4deg)}100%{transform:rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.roll .d{animation:none}}
+#turn{text-align:center;font-size:30px;font-weight:800;color:var(--brass)}
+#msg{text-align:center;min-height:4.2em;margin:6px 0}
+button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:8px;font:600 18px Rubik,sans-serif;cursor:pointer;background:var(--brass);color:var(--dark)}
+#bank{background:var(--ivory)}
+button:disabled{opacity:.4}
+#new{background:none;color:var(--ivory);text-decoration:underline;font-size:15px}
+#new.sure{background:var(--red);text-decoration:none}
+details{background:var(--dark);border-radius:12px;padding:10px 14px;margin-top:10px}
+.dice{display:block;position:relative;height:260px;margin:8px 0 4px;background:#0000002e;border:5px solid #6b3f1d;border-radius:14px;box-sizing:content-box}
+.d{position:absolute;width:19%;max-width:72px;transform:rotate(var(--r))}
+.d.used{outline:0;box-shadow:0 0 0 3px #5dff7a,0 0 16px 4px #5dff7acc}
+.d.pair{box-shadow:0 0 0 3px #c9822e,0 0 8px 2px #c9822e77}
+.roll .d.th{box-shadow:0 5px 0 #0006}
+.row{padding:4px 8px}
+.head{font-size:13px}
+#turn{font-size:22px}
+#turn small{font-size:15px}
+#msg{min-height:2.8em;margin:2px 0;font-size:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns button{padding:10px 6px;margin:0;font-size:15px}
+details{padding:6px 12px;margin-top:6px;font-size:15px}
+#new{padding:8px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="players" id="players"></div>
+<div class="dice" id="dice"></div>
+<div id="turn"></div>
+<div id="msg" aria-live="polite"></div>
+<div class="btns"><button id="roll"></button><button id="bank">Записать очки</button></div>
+<div id="ad" style="margin-top:8px;border:2px dashed #ffffff66;border-radius:10px;padding:14px;text-align:center;font-size:14px">Место для рекламы</div>
+<details><summary>Магазин</summary>
+<p>Тестовый режим: деньги не списываются. Оплата появится в версии для Play Маркета.</p>
+<div class="sw" id="skins"></div>
+<div class="sw"><button class="wide" id="noads"></button></div>
+</details>
+<details><summary>Цвет костей</summary>
+<div class="sw" id="presets"></div>
+<div class="sw"><span>Любой цвет</span><input type="color" id="one" value="#f6f1df" aria-label="Цвет костей"></div>
+<div class="sw"><span>Градиент</span><input type="color" id="g1" value="#ff3d77" aria-label="Первый цвет"><input type="color" id="g2" value="#3d7bff" aria-label="Второй цвет"></div>
+<div class="sw"><button class="wide" id="rain" style="background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet);color:#000">Радужный</button></div>
+</details>
+<details><summary>История ходов</summary><p id="log" style="white-space:pre-line"></p></details>
+<details><summary>Правила</summary>
+<p>1 = 10, 5 = 5. Три одинаковых в одном броске: номинал × 10 (три единицы = 100). Четыре: вдвое больше тройки, пять: в 10 раз. Стрит 1–5 = 125, 2–6 = 250. Следующим броском кидаете только столько кубиков, сколько принесли очки: выпало две пятёрки, кидаете два кубика. Остальные остаются на столе и складываются с новыми: на столе две четвёрки, выпала третья, это +40.</p>
+<p>Комбинация из 4 или 5 костей (например, 6-6-6 и 5): записаться сразу нельзя, нужно кинуть ещё раз и набрать хотя бы 5, иначе очки хода сгорают.</p>
+<p>Если очки принёс только один кубик (1 или 5) и нет пар, нужно записаться, кидать нельзя (если запись уже разрешена).</p>
+<p>Вход в игру: 100 очков за ход, до этого очки не записываются. Пустой бросок сжигает очки хода и даёт болт; три болта = −100.</p>
+<p>Бочки 200–299, 500–599 и 900–999: счёт остаётся как есть (например, 280), но вы на бочке. Чтобы сойти, нужно за один ход добрать до 300, 600 или 1000. Попытка одна: не набрали, сгорели и теряете 100. На бочке 900 записываться нельзя: кидайте до 1000, победа засчитывается сразу. Ровно 555 очков: самосвал, счёт обнуляется.</p>
+<p>Обгон: записали очки и обошли соперника, забираете у него 50 очков себе.</p>
+</details>
+<button id="new">Новая игра</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fresh=(n)=>({n,s:0,b:0,t:0});
+let g;
+const start=(a='Игрок 1',b='Игрок 2')=>({p:[fresh(a),fresh(b)],c:0,turn:0,left:5,d:[1,2,3,4,5],u:[],rolled:false,win:null,msg:'Бросайте кубики.'});
+try{g=JSON.parse(localStorage.getItem('t1000'))}catch(e){}
+if(!g||!g.p)g=start();
+const save=()=>{try{localStorage.setItem('t1000',JSON.stringify(g))}catch(e){}};
+try{if(!localStorage.getItem('t1000fix2')){
+ localStorage.setItem('t1000fix2','1');
+ if(localStorage.getItem('t1000')&&g.p[0].s){
+ g.p[0].s=Math.max(0,g.p[0].s-200);
+ g.log=[`${g.p[0].n}: снято 200. Счёт ${g.p[0].s} : ${g.p[1].s}`,...(g.log||[])];
+ save();
+}}}catch(e){}
+function score(d){
+ const u=d.map(()=>false),k=[...d].sort().join('');
+ if(k==='12345'||k==='23456')return{pts:k==='12345'?125:250,u:d.map(()=>true)};
+ let pts=0;
+ for(let f=1;f<=6;f++){
+  const c=d.filter(x=>x===f).length;
+  let v=0;
+  if(c>=3)v=(f===1?100:f*10)*[1,2,10][c-3];
+  else if(f===1)v=10*c;
+  else if(f===5)v=5*c;
+  if(v){pts+=v;d.forEach((x,i)=>{if(x===f)u[i]=true})}
+ }
+ return{pts,u};
+}
+const B=[200,500,900],on=p=>B.some(b=>p.s>=b&&p.s<b+100),snap=s=>s;
+function blocked(){
+ if(g.must)return'Комбинация из 4–5 костей: киньте ещё раз и наберите хотя бы 5.';
+ const p=g.p[g.c];
+ if(on(p)){const z=B.find(b=>p.s>=b&&p.s<b+100)+100;return p.s+g.turn<z?`На бочке: добирайте до ${z}.`:''}
+ if(!p.s&&g.turn<100)return'Для входа нужно 100 за ход.';
+ return'';
+}
+function outcome(){
+ const p=g.p[g.c],o=g.p[1-g.c],v=p.s+g.turn;
+ if(!g.turn||g.win!==null)return'';
+ if(blocked())return`${p.s} + ${g.turn} = ${v}, записать пока нельзя`;
+ if(p.s>=900)return'Победа!';
+ const steal=v!==555&&o.s>0&&p.s<=o.s&&(v>=1000?900:v)>o.s;
+ let s=v+(steal&&v+50!==555?50:0);
+ if(s===555)return'Запишете: самосвал, будет 0';
+ if(s>=1000)s=900;
+ const z=B.find(b=>s>=b&&s<b+100);
+ return`Запишете: ${p.s} → ${s}`+(steal?`<br>обгон, у соперника будет ${Math.max(0,o.s-50)}`:'')+(z?`<br>сядете на бочку, потом добрать до ${z+100}`:'');
+}
+function next(text){
+ g.log=[`${g.p[g.c].n}: ${text} Счёт ${g.p[0].s} : ${g.p[1].s}`,...(g.log||[])].slice(0,40);
+ g.c=1-g.c;g.turn=0;g.left=5;g.rolled=false;g.must=false;
+ g.msg=text+' Ходит '+g.p[g.c].n+'.';
+}
+let poop=false;
+function finish(){
+ const p=g.p[g.c];
+ if(!g.rolled||g.win!==null||p.s<900||blocked())return;
+ p.s=1000;g.win=g.c;g.turn=0;g.rolled=false;g.msg=p.n+' побеждает!';
+ draw();splat('🖕');setTimeout(()=>splat('🖕'),1200);
+}
+function splat(c='💩'){
+ const box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9';
+ document.body.append(box);
+ const add=(size,x,y,frames,ms,delay)=>{const e=document.createElement('span');e.textContent=c;e.style.cssText=`position:absolute;left:${x}%;top:${y}%;font-size:${size}px;line-height:1`;box.append(e);e.animate(frames,{duration:ms,delay,fill:'both',easing:'ease-out'})};
+ for(let i=0;i<14;i++)add(30+Math.random()*30,Math.random()*90,100,[{transform:'none'},{transform:`translateY(-${50+Math.random()*60}vh) rotate(${Math.random()*720-360}deg)`,offset:.6},{transform:'translateY(20vh) rotate(0deg)'}],1600,Math.random()*400);
+ add(190,25,28,[{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.3) rotate(10deg)',offset:.3},{transform:'scale(1) rotate(-5deg)',offset:.45},{transform:'scale(1.1)',offset:.8,opacity:1},{transform:'scale(1.6)',opacity:0}],2000,0);
+ navigator.vibrate?.([80,60,200]);
+ setTimeout(()=>box.remove(),2200);
+}
+function place(m){
+ if(!g.pos)m=[true,true,true,true,true];
+ const taken=(g.pos||[]).filter((_,i)=>!m[i]).map(q=>q.c);
+ const free=[0,1,2,3,4,5].filter(c=>!taken.includes(c)).sort(()=>Math.random()-.5);
+ g.pos=m.map((t,i)=>{if(!t)return g.pos[i];const c=free.pop();return{c,x:(c%3)*33.3+2+Math.random()*10,y:(c<3?0:125)+15+Math.random()*35,r:Math.round(Math.random()*60-30)}});
+}
+function bolt(){
+ const p=g.p[g.c];let t='Пусто!';
+ if(on(p)){
+  p.s-=100;t='Сгорели на бочке: −100.';poop=true;
+ }else{
+  p.b++;
+  if(p.b>=3){p.b=0;p.s=snap(Math.max(0,p.s-100));p.t=0;t='Третий болт: −100.'}
+ }
+ next(t);
+}
+$('roll').onclick=()=>{
+ if(g.win!==null)return;
+ g.th=Array.from({length:5},(_,i)=>!g.rolled||g.d.length<5||!!g.u[i]);
+ g.d=g.th.map((t,i)=>t?1+Math.floor(Math.random()*6):g.d[i]);
+ place(g.th);
+ const r=score(g.d);g.u=r.u;
+ if(!r.pts)bolt();
+ else{
+  g.turn+=r.pts;g.rolled=true;
+  g.left=r.u.filter(x=>x).length;
+  g.must=g.left>=4||g.d.some(v=>g.d.filter(x=>x===v).length>=4);
+  g.stop=g.left===1&&!g.d.some((v,i)=>!r.u[i]&&g.d.filter(x=>x===v).length===2);
+  g.left=r.u.filter(x=>x).length;
+  g.msg=`+${r.pts}. `+(!g.must&&g.p[g.c].s>=900&&g.p[g.c].s+g.turn>=1000?'Победный ход!':blocked()||(g.stop?'Вариантов нет, записывайте.':'Рискнуть или записать?'));
+ }
+ draw();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return finish();
+ const el=$('dice');el.classList.add('roll');
+ const hide=v=>document.querySelectorAll('#turn,#msg,#players em').forEach(x=>x.style.visibility=v);
+ hide('hidden');$('roll').disabled=$('bank').disabled=true;
+ const fly=[...el.children].filter((_,i)=>g.th[i]);
+ const spin=setInterval(()=>fly.forEach(d=>{const v=1+Math.floor(Math.random()*6);[...d.children].forEach((x,j)=>x.className=pips[v].includes(j)?'f':'')}),80);
+ setTimeout(()=>{clearInterval(spin);el.classList.remove('roll');hide('');draw();navigator.vibrate?.(30);if(poop){poop=false;splat()}finish()},820);
+};
+$('bank').onclick=()=>{
+ if(!g.rolled||blocked())return;
+ const p=g.p[g.c];let t=`${p.n}: +${g.turn}.`;
+ if(p.s>=900){p.s=1000;g.win=g.c;g.msg=p.n+' побеждает!';g.rolled=false;splat('🖕');setTimeout(()=>splat('🖕'),1200)}
+ else{
+  const o=g.p[1-g.c],old=p.s,v=old+g.turn,steal=v!==555&&o.s>0&&old<=o.s&&(v>=1000?900:v)>o.s;
+  p.s=v+(steal&&v+50!==555?50:0);p.b=0;
+  if(steal)o.s=snap(Math.max(0,o.s-50));
+  p.t=0;
+  if(p.s===555){p.s=0;t='Самосвал! Счёт обнулён.'}
+  else{
+   p.s=p.s>=1000?900:p.s;
+   if(on(p))t=p.n+' садится на бочку '+p.s+'.';
+  }
+  if(steal)t+=' Обгон: украдено 50.';
+  next(t);
+ }
+ draw();
+};
+let sure=false;
+$('new').onclick=()=>{
+ if(!sure){sure=true;$('new').textContent='Нажмите ещё раз, чтобы сбросить счёт';$('new').className='sure';return}
+ sure=false;$('new').textContent='Новая игра';$('new').className='';
+ g=start(g.p[0].n,g.p[1].n);draw();
+};
+const pips={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function draw(){
+ $('players').innerHTML='<div class="row head"><span>Игрок</span><span>Очки</span><span>Болты</span><span>Бочка</span></div>'+g.p.map((p,i)=>`<div class="row p ${i===g.c?'on':''}"><input aria-label="Имя игрока ${i+1}" maxlength="12"><b>${p.s}${i===g.c&&g.turn?`<em>+${g.turn}</em>`:''}</b><span>${p.b}/3</span><span>${on(p)?'до '+(B.find(b=>p.s>=b&&p.s<b+100)+100):'–'}</span></div>`).join('');
+ document.querySelectorAll('.p input').forEach((el,i)=>{el.value=g.p[i].n;el.oninput=()=>{g.p[i].n=el.value;save()}});
+ if(!g.pos)place([]);
+ $('dice').innerHTML=g.d.map((v,i)=>`<div class="d ${g.th?.[i]?'th':''} ${g.rolled?(g.u[i]?'used':g.d.filter(x=>x===v).length===2?'pair':'no'):''}" style="left:${g.pos[i].x}%;top:${g.pos[i].y}px;--r:${g.pos[i].r}deg" role="img" aria-label="${v}">${[...Array(9)].map((_,j)=>`<i class="${pips[v].includes(j)?'f':''}"></i>`).join('')}</div>`).join('');
+ $('turn').innerHTML=`За ход: ${g.turn}<small>${outcome()}</small>`;
+ $('msg').textContent=g.msg;
+ $('log').textContent=(g.log||[]).join('\n\n')||'Пока пусто.';
+ $('roll').textContent=g.rolled?`Бросить кубики (${g.left})`:'Бросить кубики';
+ $('roll').disabled=g.win!==null||!!(g.rolled&&g.stop&&!blocked());
+ $('bank').disabled=!g.rolled||!!blocked()||g.p[g.c].s>=900;
+ save();
+}
+const RAIN='linear-gradient(135deg,#ff3b30,#ff9500,#ffe600,#34c759,#32d2ff,#2f6bff,#af52de)';
+const lum=h=>[1,3,5].reduce((s,i,k)=>s+parseInt(h.slice(i,i+2),16)*[.299,.587,.114][k],0);
+function paint(c){
+ const st=$('dice').style;
+ const cols=c.t==='one'?[c.a]:c.t==='grad'?[c.a,c.b]:null;
+ const light=c.t==='skin'?c.light:!cols||cols.reduce((s,x)=>s+lum(x),0)/cols.length>140;
+ st.setProperty('--die',c.t==='skin'?c.css:c.t==='rain'?RAIN:c.t==='grad'?`linear-gradient(135deg,${c.a},${c.b})`:c.a);
+ st.setProperty('--pip',light?'#111':'#fff');
+ st.setProperty('--ring',c.t==='one'?'transparent':light?'#fff':'#111');
+ try{localStorage.setItem('t1000c',JSON.stringify(c))}catch(e){}
+}
+['#f6f1df','#d62828','#1d4ed8','#15803d','#facc15','#7c3aed','#ec4899','#f97316','#111111'].forEach(a=>{const b=document.createElement('button');b.style.background=a;b.setAttribute('aria-label','Цвет '+a);b.onclick=()=>paint({t:'one',a});$('presets').append(b)});
+$('one').oninput=()=>paint({t:'one',a:$('one').value});
+$('g1').oninput=$('g2').oninput=()=>paint({t:'grad',a:$('g1').value,b:$('g2').value});
+$('rain').onclick=()=>paint({t:'rain'});
+try{const c=JSON.parse(localStorage.getItem('t1000c'));if(c)paint(c)}catch(e){}
+const SKINS=[['Золото','linear-gradient(135deg,#fff3b0,#d4a017 45%,#fff0a0 60%,#a87400)',true],['Галактика','radial-gradient(circle at 30% 25%,#c084fc,#3b1d8f 40%,#070720)',false],['Лава','radial-gradient(circle at 60% 70%,#ffd000,#ff4800 35%,#3a0500)',false],['Лёд','linear-gradient(135deg,#ffffff,#9fe3ff 50%,#4aa8e0)',true]];
+let shop={own:[],noads:false};
+try{shop=JSON.parse(localStorage.getItem('t1000shop'))||shop}catch(e){}
+function drawShop(){
+ $('skins').innerHTML='';
+ SKINS.forEach(([name,css,light])=>{
+  const b=document.createElement('button'),own=shop.own.includes(name);
+  b.className='wide';b.textContent=(own?'':'🔒 ')+name;b.style.background=css;b.style.color=light?'#111':'#fff';
+  b.onclick=()=>{if(!own){shop.own.push(name);keep()}paint({t:'skin',css,light})};
+  $('skins').append(b);
+ });
+ $('noads').textContent=shop.noads?'Реклама отключена':'Убрать рекламу (тест)';
+ $('noads').disabled=shop.noads;
+ $('ad').hidden=shop.noads;
+}
+function keep(){try{localStorage.setItem('t1000shop',JSON.stringify(shop))}catch(e){}drawShop()}
+$('noads').onclick=()=>{shop.noads=true;keep()};
+drawShop();
+draw();
+</script>
+</body>
+</html>
